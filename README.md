@@ -118,11 +118,7 @@ py analizar_mazo_moxfield.py
 
 El programa solicitará una URL pública de Moxfield.
 
-También se puede proporcionar directamente:
 
-```powershell
-py analizar_mazo_moxfield.py "https://www.moxfield.com/decks/IDENTIFICADOR"
-```
 
 Al finalizar, se generan los informes en la carpeta `Informes/` y se abre dicha carpeta automáticamente.
 
