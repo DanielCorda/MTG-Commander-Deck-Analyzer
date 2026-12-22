@@ -1,0 +1,17 @@
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Caché de etiquetas de Scryfall
+scryfall_oracle_tags_cache.json
+
+# Informes generados por el analizador
+Informes/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
