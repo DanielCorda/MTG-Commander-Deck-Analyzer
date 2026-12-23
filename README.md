@@ -16,7 +16,18 @@ Genera dos informes complementarios:
 Antes de empezar, comprueba que tienes lo siguiente:
 
 - **Windows 10 u 11.**
-- **Python 3.10 o superior.** Si no lo tienes instalado, descárgalo desde [python.org/downloads](https://www.python.org/downloads/). Durante la instalación, activa la opción **Add Python to PATH** si aparece. Después de instalarlo, cierra y vuelve a abrir la Terminal.
+- **Python 3.10 o superior.** Si no lo tienes instalado, puedes hacerlo directamente desde la Terminal de Windows mediante este comando:
+
+  ```powershell
+  winget install --id Python.Python.3 -e
+  ```
+
+  También puedes descargarlo manualmente desde [python.org/downloads](https://www.python.org/downloads/).
+
+  Una vez instalado, cierra y vuelve a abrir la Terminal para que Windows reconozca la instalación.
+
+- **Terminal de Windows.** Para abrirla, accede a la carpeta donde hayas descomprimido el proyecto desde el Explorador de archivos. Haz clic derecho en un espacio vacío de la carpeta y selecciona **Abrir en Terminal**. En algunas versiones de Windows tendrás que seleccionar primero **Mostrar más opciones**.
+
 - **Conexión a Internet**, necesaria para obtener el mazo de Moxfield y los datos de Scryfall.
 - El mazo de Moxfield debe estar configurado como **público**. Los mazos privados no se pueden descargar mediante este analizador.
 
