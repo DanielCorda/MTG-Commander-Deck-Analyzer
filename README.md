@@ -1,27 +1,137 @@
 # MTG Commander Deck Analyzer
 
-### Moxfield + Scryfall
+**Moxfield + Scryfall**
 
-Analizador local de mazos de Magic: The Gathering en formato Commander. Obtiene la información de mazos públicos de Moxfield, consulta los datos de Scryfall y clasifica las cartas mediante etiquetas Oracle de Scryfall Tagger.
+Analizador local de mazos de *Magic: The Gathering* en formato Commander. Obtiene la información de mazos públicos de Moxfield, consulta los datos de Scryfall y clasifica las cartas mediante las etiquetas Oracle de Scryfall Tagger.
 
-Genera informes HTML interactivos y TXT para estudiar la composición funcional de un mazo.
+Genera dos informes complementarios:
+
+- **HTML interactivo**, para explorar visualmente la composición funcional del mazo.
+- **TXT**, pensado para copiarlo y compartirlo con una IA y recibir ayuda para analizar o mejorar el deck.
 
 ---
 
-## 1. Características actuales
+## 1. Requisitos
+
+Antes de empezar, comprueba que tienes lo siguiente:
+
+- **Windows 10 u 11.**
+- **Python 3.10 o superior.** Si no lo tienes instalado, descárgalo desde [python.org/downloads](https://www.python.org/downloads/). Durante la instalación, activa la opción **Add Python to PATH** si aparece. Después de instalarlo, cierra y vuelve a abrir la Terminal.
+- **Conexión a Internet**, necesaria para obtener el mazo de Moxfield y los datos de Scryfall.
+- El mazo de Moxfield debe estar configurado como **público**. Los mazos privados no se pueden descargar mediante este analizador.
+
+### Problemas habituales
+
+- **Windows no reconoce el comando `py`:** instala Python desde [python.org](https://www.python.org/downloads/), asegurándote de incluir el lanzador de Python si el instalador ofrece esa opción. Cierra y vuelve a abrir la Terminal y prueba de nuevo.
+- **Moxfield devuelve un error 403 o Cloudflare:** comprueba que el mazo es público y que has instalado las dependencias del apartado 3. En ocasiones, Moxfield puede bloquear temporalmente las peticiones automatizadas o cambiar el funcionamiento de su API pública.
+- **Falla la instalación de dependencias:** comprueba que tienes conexión a Internet y que has abierto la Terminal dentro de la carpeta del proyecto. Si sigue fallando, actualiza `pip` con `py -m pip install --upgrade pip` y vuelve a ejecutar el comando de instalación del apartado 3.
+- **El enlace no funciona:** utiliza la URL completa de un mazo de Moxfield y comprueba que puedes abrirlo en el navegador sin iniciar sesión.
+
+---
+
+## 2. Descargar e instalar
+
+No necesitas clonar el repositorio ni utilizar Git. Puedes descargar el proyecto directamente como un archivo ZIP.
+
+### 2.1. Descargar el proyecto
+
+1. Entra en la página del proyecto en GitHub: [MTG Commander Deck Analyzer](https://github.com/DanielCorda/MTG-Commander-Deck-Analyzer).
+2. Pulsa el botón verde **Code**.
+3. Selecciona **Download ZIP**.
+4. Espera a que termine la descarga.
+
+![Descargar el proyecto desde GitHub](docs/images/descarga-github.png)
+
+### 2.2. Descomprimir los archivos
+
+1. Busca el ZIP que acabas de descargar.
+2. Haz clic derecho sobre él.
+3. Selecciona **Extraer todo...** o utiliza la opción equivalente de tu programa de compresión.
+4. Abre la carpeta que se ha creado al descomprimirlo.
+
+![Extraer el contenido del ZIP](docs/images/extraer.png)
+
+Dentro de la carpeta encontrarás, entre otros, estos archivos:
+
+- `analizar_mazo_moxfield.py`: el programa principal.
+- `requirements.txt`: las dependencias necesarias para ejecutarlo.
+- `README.md`: esta guía.
+- `LICENSE`: la licencia del proyecto.
+
+**Importante:** mantén estos archivos juntos y ejecuta el programa desde esa carpeta.
+
+### 2.3. Abrir la Terminal en la carpeta del proyecto
+
+Con la carpeta del proyecto abierta en el Explorador de archivos:
+
+1. Haz clic derecho en un espacio vacío de la carpeta.
+2. Si aparece el menú reducido de Windows 11, selecciona **Mostrar más opciones**.
+3. Pulsa **Abrir en Terminal**.
+
+![Abrir la Terminal desde la carpeta del proyecto](docs/images/abrir-terminal.jpg)
+
+Se abrirá una ventana de consola. Los comandos que aparecen a continuación se deben introducir en esa ventana.
+
+---
+
+## 3. Ejecutar el analizador
+
+### 3.1. Instalar las dependencias
+
+La primera vez que utilices el programa, instala los componentes que necesita para funcionar.
+
+Copia este comando en la Terminal y pulsa ENTER:
+
+```bash
+py -m pip install -r requirements.txt
+```
+
+![Instalación de las dependencias](docs/images/dependencias.png)
+
+Espera a que termine el proceso. **Este paso solo es necesario la primera vez**, salvo que se actualicen las dependencias del proyecto.
+
+### 3.2. Iniciar el programa
+
+Cuando termine la instalación, introduce el siguiente comando y pulsa ENTER:
+
+```bash
+py analizar_mazo_moxfield.py
+```
+
+![Inicio del analizador](docs/images/analizador.png)
+
+El programa te pedirá que pegues la URL pública del mazo de Moxfield. Introduce el enlace y pulsa ENTER.
+
+El analizador descargará la información del mazo y consultará los datos de Scryfall para clasificar sus cartas.
+
+> **Primera ejecución:** puede tardar algo más porque necesita descargar los datos de Scryfall. El programa guarda una caché local que se reutiliza durante los siguientes 7 días para acelerar futuros análisis.
+
+### 3.3. Consultar los informes
+
+Al terminar el análisis, se crearán dos archivos dentro de una carpeta llamada `Informes`:
+
+| Archivo | Contenido |
+|---|---|
+| **TXT** | Informe de texto con los datos y el análisis funcional del mazo. Está pensado para copiarlo y pegarlo en una IA como contexto para pedir análisis, detectar carencias o proponer mejoras. |
+| **HTML** | Informe interactivo para consultar visualmente las estadísticas, categorías, cartas, etiquetas y demás información del mazo. |
+
+![Ejemplo del informe HTML generado](docs/images/resultado.png)
+
+El programa abrirá automáticamente la carpeta `Informes` al finalizar. Si ya tienes esa carpeta abierta, no abrirá una ventana duplicada.
+
+---
+
+## 4. Características
 
 ### Obtención de datos
 
-- Descarga de mazos públicos desde Moxfield.
-- Identificación de cartas mediante Oracle ID.
-- Consulta de los archivos Bulk Data de Scryfall.
-- Descarga de etiquetas Oracle de Scryfall Tagger.
-- Caché local de cartas, imágenes y etiquetas, con una antigüedad máxima de 7 días.
-- Compatibilidad con cartas de doble cara para la obtención de imágenes.
+- Descarga la información de mazos públicos de Moxfield.
+- Obtiene los datos de cartas y etiquetas Oracle de Scryfall.
+- Utiliza la caché local de Scryfall, con una validez de 7 días, para reducir descargas y acelerar ejecuciones posteriores.
 
 ### Clasificación funcional
 
-Clasificación automática mediante etiquetas Oracle, con las siguientes categorías:
+Clasifica las cartas mediante etiquetas Oracle de Scryfall Tagger y las organiza en las siguientes categorías:
 
 - Rampeo.
 - Ventaja de cartas.
@@ -31,185 +141,76 @@ Clasificación automática mediante etiquetas Oracle, con las siguientes categor
 - Protección.
 - Tierras.
 
-También incluye:
+También contempla:
 
-- Identificación de cartas multifunción.
-- Agrupación de etiquetas por familias.
-- Distinción entre etiquetas utilizadas por el analizador y otras etiquetas asignadas por Scryfall.
-- Identificación de etiquetas heredadas (*Inherits*).
-- Detección heurística de condiciones y requisitos en el texto Oracle.
+- Cartas multifunción, que pueden contribuir a varias funciones.
+- Agrupación de etiquetas relacionadas en familias y subcategorías.
+- Etiquetas heredadas (*Inherits*).
+- Detección heurística de condiciones y requisitos.
 - Identificación de motores y efectos repetibles.
 
-### Informe HTML interactivo
+La clasificación es una herramienta de análisis: no pretende determinar por sí sola si una carta es buena o mala ni sustituir el criterio de construcción del jugador.
 
-El HTML es un documento autónomo que puede abrirse directamente en un navegador.
+### Informe HTML
 
-Incluye:
+El informe HTML permite explorar el mazo de forma interactiva e incluye:
 
-**Resumen funcional**
-- Número de cartas por categoría.
-- Número de copias.
-- Cartas multifunción.
-- Cartas clasificadas, sin clasificar y no encontradas.
-- Etiquetas más utilizadas.
-
-**Exploración de cartas**
-- Vista Lista.
-- Vista Image Grid, con tamaños Normal y Grande.
-- Buscador por nombre, etiquetas y funciones.
-- Filtros por categoría y estado.
-- Filtros por etiquetas Oracle.
-- Despliegue individual o masivo de cartas.
-
-**Información de cartas**
-- Nombre e imagen.
-- Cantidad de copias.
-- Funciones detectadas.
-- Tipo de carta.
-- Etiquetas Oracle e Inherits.
-- Condiciones detectadas.
-- Enlaces a Scryfall y Scryfall Tagger.
-
-**Ficha ampliada**
-- Información de la carta consultada directamente a Scryfall.
-- Oracle Text.
-- Coste y características de la carta.
-- Imagen.
-- Texto de ambientación, cuando está disponible.
-- Notas y rulings publicados por Scryfall.
-
-**Comandantes y enlaces externos**
-- Imágenes de los comandantes.
-- Acceso a sus fichas ampliadas.
-- Enlaces a Moxfield, EDHREC y Recommander.
-- Etiquetas Oracle más utilizadas en el mazo.
+- Resumen de la composición funcional.
+- Distribución por categorías y subcategorías.
+- Filtros y búsqueda de cartas.
+- Vista de lista y vista de cuadrícula de imágenes (*Image Grid*).
+- Tamaños de imagen normal y grande.
+- Etiquetas Oracle y detalles de las cartas.
+- Fichas ampliadas con texto Oracle y rulings cuando están disponibles.
+- Enlaces al mazo original en Moxfield y a recursos externos como EDHREC y Recommander.
 
 ### Informe TXT
 
-Se mantiene la generación de un informe de texto como formato complementario.
+Genera un informe de texto complementario con la información del mazo y su clasificación. Su formato está pensado para compartirlo fácilmente con herramientas de IA y utilizarlo como punto de partida para estudiar posibles cambios.
 
 ---
 
-## 2. Instalación
-
-### Requisitos
-
-- Python 3.
-- Conexión a Internet.
-- Dependencias indicadas en `requirements.txt`.
-
-Clonar el repositorio o descargar sus archivos desde GitHub.
-
-Instalar las dependencias desde la carpeta del proyecto:
-
-```powershell
-py -m pip install -r requirements.txt
-```
-
----
-
-## 3. Ejecución
-
-Desde la carpeta del proyecto:
-
-```powershell
-py analizar_mazo_moxfield.py
-```
-
-El programa solicitará una URL pública de Moxfield.
-
-
-
-Al finalizar, se generan los informes en la carpeta `Informes/` y se abre dicha carpeta automáticamente.
-
-La primera ejecución puede tardar más porque necesita descargar los datos de Scryfall. Las siguientes ejecuciones reutilizarán la caché mientras siga vigente.
-
----
-
-## 4. Estructura del proyecto
+## 5. Estructura del proyecto
 
 ```text
-MTG Commander Deck Analyzer/
-│
+MTG-Commander-Deck-Analyzer/
+├── docs/
+│   └── images/
+│       ├── descarga-github.png
+│       ├── extraer.png
+│       ├── abrir-terminal.jpg
+│       ├── dependencias.png
+│       ├── analizador.png
+│       └── resultado.png
 ├── analizar_mazo_moxfield.py
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
-├── .gitignore
-│
-└── Informes/
-    └── Informes generados automáticamente
+└── .gitignore
 ```
 
-La caché de Scryfall se genera automáticamente en la carpeta principal del proyecto.
+Durante la ejecución, el programa también puede crear:
 
-Los informes y la caché local no necesitan incluirse en el repositorio.
+- `scryfall_oracle_tags_cache.json`: caché local de datos de Scryfall.
+- `Informes/`: carpeta con los informes TXT y HTML generados.
 
----
-
-## 5. Mejoras previstas
-
-### Fase 1 — Análisis de curva de maná
-
-Incorporar estadísticas de valor de maná:
-
-- Distribución de cartas por valor de maná.
-- Valor de maná medio y mediana.
-- Coste más frecuente.
-- Distribución por intervalos de coste.
-- Curva de criaturas.
-- Curva de hechizos no criatura.
-- Distribución de costes por categoría funcional.
-
-Las tierras deben tratarse de forma diferenciada para evitar distorsionar las estadísticas.
-
-También se deberán contemplar correctamente las cartas con X, cartas multifaceta y costes alternativos.
-
-### Fase 2 — Integración de Cardmarket
-
-Implementar un módulo independiente para consultar precios de Magic en Cardmarket.
-
-Información prevista:
-
-- Precio mínimo disponible (`low`).
-- Precio de tendencia (`trend`).
-- Precio medio (`avg`).
-- Identificación de la impresión más barata.
-- Disponibilidad de datos de precio.
-
-Requisitos:
-
-- Relacionar correctamente las cartas de Scryfall con los productos de Cardmarket.
-- No depender exclusivamente del nombre de la carta.
-- Investigar la correspondencia entre impresiones, ediciones e identificadores de producto.
-- Utilizar `idMetacard` cuando sea aplicable.
-- Evitar asignar precios incorrectos a cartas con nombres iguales o impresiones especiales.
-- Indicar cuándo no se ha podido identificar una correspondencia fiable.
-- Implementar una caché independiente para los precios.
-
-### Fase 3 — Ampliación del análisis
-
-Integrar los datos de curva de maná y, cuando esté disponible, la información económica en el informe HTML.
-
-Ampliar progresivamente las estadísticas y herramientas de análisis del mazo.
+Estos archivos generados no forman parte del código fuente del proyecto.
 
 ---
 
-## 6. Criterios de desarrollo
+## 6. Mejoras previstas
 
-1. No romper las funcionalidades actuales.
-2. Mantener la clasificación mediante Oracle Tags.
-3. Reutilizar las cachés existentes.
-4. Evitar peticiones repetitivas a las API.
-5. No inventar datos cuando una carta no pueda identificarse.
-6. Diferenciar datos confirmados de estimaciones.
-7. Mantener la compatibilidad con Windows.
-8. Evitar dependencias innecesarias.
-9. Mantener los informes en español.
-10. Validar cada fase antes de implementar la siguiente.
+- Análisis y visualización de la curva de maná.
+- Integración de información de precios de Cardmarket.
 
 ---
 
 ## 7. Licencia
 
-Consulta el archivo `LICENSE` para conocer las condiciones de uso, modificación y distribución de este proyecto.
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo [`LICENSE`](LICENSE) para conocer sus condiciones.
+
+## 8. Aviso
+
+Este es un proyecto independiente y no está afiliado, respaldado ni mantenido por Wizards of the Coast, Moxfield o Scryfall.
+
+La obtención de datos de Moxfield depende de su API pública, que no es oficial y puede cambiar. El funcionamiento del analizador puede verse afectado por cambios en los servicios externos.
